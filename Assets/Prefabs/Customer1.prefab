@@ -16,9 +16,12 @@ GameObject:
   - component: {fileID: 4361591525620832404}
   - component: {fileID: 4320096641762112847}
   - component: {fileID: 8098771521868404221}
+  - component: {fileID: 5216051958029378004}
+  - component: {fileID: 8304038761071824673}
+  - component: {fileID: 7937415568550760978}
   m_Layer: 0
   m_Name: Customer1
-  m_TagString: Untagged
+  m_TagString: Customer
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -131,10 +134,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 5
-  radius: 0.2
+  radius: 0.5
   height: 2
   canMove: 1
-  maxSpeed: 3
+  maxSpeed: 5
   gravity: {x: 0, y: 0, z: 0}
   groundMask:
     serializedVersion: 2
@@ -189,10 +192,25 @@ MonoBehaviour:
   spriteUp: {fileID: 21300000, guid: e3e59aea589f7434abb39cd035c7dbc4, type: 3}
   spriteDown: {fileID: 21300000, guid: 127250ad1f1714b86993e70fbc0ba40f, type: 3}
   spriteSide: {fileID: 21300000, guid: fd812d597ea7e493da5b3e286da374e8, type: 3}
+  spriteUpAngry: {fileID: 21300000, guid: 9e8644bbfc9de40dc99b4703c1496b50, type: 3}
+  spriteDownAngry: {fileID: 21300000, guid: cbaa625cb32c6463a970fee9aad299ad, type: 3}
+  spriteSideAngry: {fileID: 21300000, guid: fa67a2534e2da40a9b45e11aa958c7f8, type: 3}
   moneyAmount: 10
   approachability: 1
-  damageAmount: 10
+  damageAmount: 8
   isAttacking: 0
+  isChasing: 0
+  isAngry: 0
+  isSatisfied: 0
+  attackInterval: 2
+  patrolPoints: []
+  patrolPointReachedDistance: 0.4
+  patrolWaitTime: 0.5
+  patrolRadius: 10
+  destroyPoint: {fileID: 0}
+  chaseTarget: {fileID: 0}
+  chaseRadius: 6
+  chaseStopRadius: 9
 --- !u!61 &4320096641762112847
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -200,7 +218,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8280218306099808913}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -251,9 +269,9 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDrag: 20
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
+  m_LinearDrag: 5
+  m_AngularDrag: 0
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -264,4 +282,100 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 7
+  m_Constraints: 4
+--- !u!58 &5216051958029378004
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8280218306099808913}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0.013664901}
+  serializedVersion: 2
+  m_Radius: 0.65031415
+--- !u!70 &8304038761071824673
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8280218306099808913}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.002088964, y: -0.029246092}
+  m_Size: {x: 0.50281656, y: 0.9916439}
+  m_Direction: 0
+--- !u!114 &7937415568550760978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8280218306099808913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba9fbc73af275417e9626ff020d108db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  trackArea: {fileID: 0}
+  marker: {fileID: 0}
+  successZone: {fileID: 0}
+  statusText: {fileID: 0}
+  trackAreaObject: {fileID: 0}
+  speed: 200
+  successZoneSize: {x: 1.5, y: 1.5}
+  randomizeZone: 1
+  zoneSizeRange: {x: 0.18, y: 0.32}
+  zoneCenterClamp: {x: 0.15, y: 0.85}
+  autoStartOnEnable: 0
+  actionKey: 32
+  maxDealDuration: 2
+  owner: {fileID: 0}

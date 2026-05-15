@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb;
     private SpriteRenderer sr;
     private Vector2 movement;
+    [SerializeField] private GameManager gameManager;
 
     void Awake()
     {
@@ -57,5 +58,11 @@ public class PlayerController : MonoBehaviour
     {
         // move the rigidbody
         rb.MovePosition(rb.position + movement * speed * Time.fixedDeltaTime);
+    }
+
+    public void TakeDamage(int damage)
+    {
+        gameManager.TakeDamage(damage);
+        Debug.Log("Player took " + damage + " damage. Current health: " + gameManager.health);
     }
 }
